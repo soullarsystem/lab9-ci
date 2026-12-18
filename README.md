@@ -26,34 +26,6 @@ python -m pytest -v
 Ожидаемый результат: три строки PASSED и итог `3 passed`.
 Неудачный запрос или неверный ответ должны приводить к падению теста.
 
-## Публикация через GitHub Desktop: настоящий push без команд Git
-
-1. Войдите в аккаунт GitHub. Если аккаунта нет, зарегистрируйтесь.
-2. Установите GitHub Desktop с https://desktop.github.com/ и войдите в него.
-3. Откройте File → New repository. Название: `lab9-ci`.
-   Выберите Local path, например `D:\GitHub`, и нажмите Create repository.
-   Будет создана папка `D:\GitHub\lab9-ci`.
-4. Распакуйте этот архив и скопируйте его содержимое в созданную папку.
-   В корне должны находиться test_api.py, requirements.txt, README.md,
-   .gitignore и папка .github. Не переносите ZIP вместо файлов.
-   Не удаляйте служебную папку .git, созданную GitHub Desktop.
-5. В GitHub Desktop убедитесь, что среди изменений есть
-   `.github/workflows/run-tests.yml`. В Summary введите `Add API tests and CI`.
-   Нажмите Commit to main (или кнопку с фактическим именем ветки).
-6. Нажмите Publish repository. Снимите галочку Keep this code private:
-   по заданию репозиторий должен быть Public. Нажмите Publish repository.
-   Так файлы отправятся на GitHub, то есть будет выполнен push.
-7. Нажмите View on GitHub и откройте вкладку Actions.
-   Найдите workflow `API tests`, откройте последний запуск и задание `tests`.
-8. Дождитесь зелёной галочки. Откройте шаг Run tests:
-   должны быть видны три PASSED и итог `3 passed`.
-9. Сделайте скриншоты: репозиторий с отметкой Public; успешный запуск
-   в Actions; раскрытый шаг Run tests. Вставьте их в отмеченные места отчёта.
-   Впишите ссылку на репозиторий и ссылку на запуск.
-10. Для проверки повторного запуска измените текст README.md и сохраните.
-    В GitHub Desktop создайте ещё один commit, затем нажмите Push origin.
-    Во вкладке Actions появится новый запуск.
-
 ## Что делает workflow
 
 - push — запускает тесты при отправке коммита на GitHub;
